@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/PHP-8.1%2B-777BB4.svg" alt="PHP" />
   <img src="https://img.shields.io/badge/Vue-3.4-42B883.svg" alt="Vue" />
   <img src="https://img.shields.io/badge/MySQL-8.0-4479A1.svg" alt="MySQL" />
-  <img src="https://img.shields.io/github/stars/3mw/scrm-v2-open?style=social" alt="Stars" />
+  <imgsrc="https://img.shields.io/github/stars/3mw/scrm-v2-open?style=social" alt="Star数" />
 </p>
 
 ---
@@ -38,7 +38,7 @@
 
 ## ✨ 演示
 
-- 在线 Demo：<https://demo.scrm.3mw.com.cn> （账号 demo / 123456）
+- 在线 Demo：<https://scrm.3mw.com.cn> （账号 work / 123456）
 - 3 分钟演示视频：<https://github.com/3mw/scrm-v2-open/releases>
 - 真实截图：<https://github.com/3mw/scrm-v2-open/tree/main/assets/screenshots>
 
@@ -95,7 +95,7 @@ npm run dev
 | 数据看板 | ✅ | 客户数 / 来源分布 / 今日新增 |
 | 企微接入 | 🚧 完整版 | 员工同步 / 客户同步 / 回调 |
 | SOP 自动化 | 🚧 完整版 | 节点 / 延迟 / 任务 |
-| AI 接待 | 🚧 完整版 | 知识库 / 话术 / 评分 |
+|AI接待| 🚧 完整版 | 知识库 / 话术 / 评分 |
 | 群运营 | 🚧 完整版 | 群裂变 / 接龙 / 群 SOP |
 | 朋友圈 | 🚧 完整版 | 发布 / 同步 / 统计 |
 | 智能表格 | 🚧 完整版 | 字段映射 / 同步 |
@@ -138,7 +138,7 @@ scrm-v2-open/
 │   ├── install.sql          # 极简版安装
 │   └── seed.sql             # 演示数据
 ├── docs/                    # 文档
-│   ├── getting-started.md
+│ ├── 入门指南.md
 │   ├── architecture.md
 │   ├── custom-development.md
 │   └── upgrade-to-pro.md
