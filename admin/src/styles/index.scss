@@ -1,0 +1,47 @@
+// 全局样式
+* { box-sizing: border-box; }
+
+.page-container {
+  padding: 20px;
+  background: #f5f7fa;
+  min-height: calc(100vh - 60px);
+}
+
+.page-header {
+  background: #fff;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.page-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.upgrade-banner {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .upgrade-text {
+    flex: 1;
+    h3 { margin: 0 0 4px 0; font-size: 16px; }
+    p { margin: 0; opacity: 0.9; font-size: 13px; }
+  }
+}

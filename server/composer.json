@@ -1,0 +1,33 @@
+{
+    "name": "3mw/scrm-v2-open-server",
+    "description": "SCRM V2 Open 后端 - 简化版企业微信 SCRM 底座",
+    "type": "project",
+    "keywords": ["scrm", "wechat-work", "crm", "thinkphp"],
+    "license": "AGPL-3.0",
+    "require": {
+        "php": ">=8.1",
+        "topthink/framework": "^8.0",
+        "topthink/think-orm": "^3.0",
+        "firebase/php-jwt": "^6.10"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "friendsofphp/php-cs-fixer": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app"
+        },
+        "files": [
+            "app/helper.php"
+        ]
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "scripts": {
+        "serve": "php think run",
+        "test": "phpunit"
+    }
+}

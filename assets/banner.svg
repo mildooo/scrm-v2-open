@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+
+  <!-- Logo -->
+  <g transform="translate(80, 90)">
+    <rect width="120" height="120" rx="24" fill="#fff"/>
+    <text x="60" y="86" font-family="-apple-system, sans-serif"
+          font-size="80" font-weight="700" fill="#667eea" text-anchor="middle">S</text>
+  </g>
+
+  <!-- 标题 -->
+  <text x="240" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+        font-size="56" font-weight="700" fill="#fff">SCRM V2 Open</text>
+
+  <text x="240" y="180" font-family="-apple-system, sans-serif"
+        font-size="24" fill="#e0e7ff">企业微信 SCRM 开源版 · 客户管理 · 渠道活码 · 欢迎语</text>
+
+  <text x="240" y="220" font-family="-apple-system, sans-serif"
+        font-size="18" fill="#c7d2fe" opacity="0.9">基于 ThinkPHP 8 + Vue 3 + Element Plus</text>
+</svg>

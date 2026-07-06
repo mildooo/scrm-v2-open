@@ -1,0 +1,93 @@
+# ============================================================
+#  SCRM V2 Open · .gitignore
+#  适用于 ThinkPHP 8 + Vue 3 + Vite + Docker
+# ============================================================
+
+# ---------- 后端 PHP (ThinkPHP 8) ----------
+# 依赖
+server/vendor/
+server/composer.lock
+
+# 运行时
+server/runtime/
+server/.runtime/
+
+# 配置（敏感）
+server/.env
+server/.env.local
+server/.env.*.local
+
+# 缓存
+server/cache/
+
+# 日志
+server/logs/
+*.log
+
+# 单元测试
+server/tests/coverage/
+server/.phpunit.result.cache
+server/.phpunit.cache
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 前端 Vue 3 (Vite) ----------
+admin/node_modules/
+admin/dist/
+admin/dist-ssr/
+admin/.nuxt/
+admin/.vite/
+admin/.cache/
+admin/.parcel-cache/
+
+# 本地环境
+admin/.env
+admin/.env.local
+admin/.env.*.local
+
+# 调试
+admin/npm-debug.log*
+admin/yarn-debug.log*
+admin/yarn-error.log*
+admin/pnpm-debug.log*
+admin/.eslintcache
+admin/.stylelintcache
+
+# 覆盖率
+admin/coverage/
+admin/.nyc_output/
+
+# 杂项
+admin/*.local
+admin.history/
+
+# ---------- Docker ----------
+docker-compose.override.yml
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*.orig
+
+# 备份
+*.sql.bak
+backup_*.sql
+
+# 截图占位（实际截图提交时去掉 ! 前缀）
+docs/screenshots/.gitkeep
+
+# 资源文件（避免传二进制）
+# 如需提交，请去掉下面行首的 #
+# assets/screenshots/*.png
+# assets/demo/demo.mp4

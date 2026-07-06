@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: scrm-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: scrm_v2_open
+      MYSQL_CHARACTER_SET_SERVER: utf8mb4
+      MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+      TZ: Asia/Shanghai
+    command:
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/install.sql:/docker-entrypoint-initdb.d/install.sql:ro
+    networks:
+      - scrm-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: scrm-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - scrm-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: scrm-server
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: scrm_v2_open
+      DB_USER: root
+      DB_PASSWORD: root123456
+      DB_PREFIX: scrm_open_
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      APP_DEBUG: "true"
+      APP_ENV: local
+      JWT_SECRET: please-change-this-in-production
+      CORS_ORIGIN: "http://localhost:8080"
+    ports:
+      - "8000:80"
+    volumes:
+      - server_logs:/var/www/html/runtime
+    networks:
+      - scrm-net
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: http://localhost:8000
+    container_name: scrm-admin
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
+    networks:
+      - scrm-net
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+  server_logs:
+    driver: local
+
+networks:
+  scrm-net:
+    driver: bridge
